@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: orders
+    description: "order facts"
+    columns:
+      - name: id
+        description: "row id"
